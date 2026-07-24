@@ -1,0 +1,19 @@
+{
+  "name": "energiezaehler-apk-1-0-master",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Energiezähler APK 1.0 – MASTER FINAL (Build Ready)",
+  "scripts": {
+    "android:add": "cap add android",
+    "sync": "cap sync android",
+    "open:android": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.4.2",
+    "@capacitor/core": "8.4.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.4.2",
+    "@capacitor/assets": "3.0.5"
+  }
+}

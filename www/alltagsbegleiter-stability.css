@@ -1,0 +1,94 @@
+:root{--ab-safe-top:env(safe-area-inset-top,0px);--ab-safe-bottom:env(safe-area-inset-bottom,0px);--ab-safe-left:env(safe-area-inset-left,0px);--ab-safe-right:env(safe-area-inset-right,0px)}
+html{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{width:100%;max-width:100%;overflow-x:hidden;padding-top:max(var(--ab-safe-top),8px)!important;padding-bottom:calc(max(var(--ab-safe-bottom),12px) + 76px)!important;padding-left:var(--ab-safe-left);padding-right:var(--ab-safe-right)}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+img,svg,canvas,video,iframe{max-width:100%;height:auto}
+input,select,textarea,button{max-width:100%;font:inherit}
+textarea{width:100%}
+.container,.wrap,.page,.content,main,section,article{max-width:100%}
+.grid{max-width:100%}
+.ab-table-scroll{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ab-table-scroll table{min-width:600px;max-width:none}
+.ab-fixed-nav{position:fixed;z-index:2147483000;left:max(10px,var(--ab-safe-left));right:max(10px,var(--ab-safe-right));bottom:calc(max(10px,var(--ab-safe-bottom)));display:flex;justify-content:space-between;gap:12px;pointer-events:none}
+.ab-nav-btn{pointer-events:auto;border:1px solid rgba(105,75,42,.35);border-radius:999px;padding:11px 17px;min-height:46px;background:rgba(255,250,240,.96);color:#4d2f20;font-weight:700;box-shadow:0 4px 18px rgba(0,0,0,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ab-nav-btn.ab-home{background:rgba(107,26,42,.96);color:#fff}
+@media(max-width:700px){body{padding-left:max(8px,var(--ab-safe-left));padding-right:max(8px,var(--ab-safe-right))}input,select,textarea{font-size:16px!important}.ab-nav-btn{padding:10px 14px}.ab-nav-btn span{display:inline}.row,.button-row,.actions{flex-wrap:wrap!important}form>*,fieldset>*{max-width:100%}}
+@media(min-width:701px){.ab-fixed-nav{left:max(22px,var(--ab-safe-left));right:max(22px,var(--ab-safe-right))}}
+
+/* Wegbegleiter Version 29 · Arbeitsversion Build 001 */
+body{padding-bottom:calc(max(var(--ab-safe-bottom),12px) + 86px)!important}
+.wegbegleiter-global-nav{position:fixed!important;z-index:2147483600!important;left:50%!important;bottom:calc(max(12px,var(--ab-safe-bottom)))!important;transform:translateX(-50%)!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;width:auto!important;max-width:calc(100vw - 24px)!important;padding:7px!important;border-radius:999px!important;background:rgba(255,250,240,.94)!important;box-shadow:0 7px 25px rgba(45,22,15,.28)!important;backdrop-filter:blur(9px)!important;-webkit-backdrop-filter:blur(9px)!important}
+.wg-nav-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;min-height:44px!important;padding:10px 16px!important;border:1px solid rgba(105,75,42,.28)!important;border-radius:999px!important;font:700 15px/1.1 system-ui,sans-serif!important;text-decoration:none!important;cursor:pointer!important;white-space:nowrap!important;box-shadow:none!important;position:static!important;transform:none!important;margin:0!important}
+.wg-back{background:#fffaf0!important;color:#4d2f20!important}.wg-today{background:#6b1f31!important;color:#fffaf0!important}
+@media(max-width:480px){.wegbegleiter-global-nav{gap:7px!important;padding:6px!important}.wg-nav-btn{padding:9px 12px!important;font-size:14px!important}}
+
+/* Wegbegleiter Version 29 – Arbeitsversion Build 002 */
+html.wg-has-global-nav body{padding-bottom:96px!important}
+.wegbegleiter-global-nav{
+ position:fixed!important;z-index:2147483600!important;left:50%!important;right:auto!important;
+ bottom:max(12px,env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;
+ width:max-content!important;max-width:calc(100vw - 24px)!important;padding:7px!important;border-radius:999px!important;
+ background:rgba(255,250,240,.97)!important;border:1px solid rgba(105,75,42,.2)!important;
+ box-shadow:0 7px 25px rgba(45,22,15,.28)!important;backdrop-filter:blur(9px)!important;-webkit-backdrop-filter:blur(9px)!important
+}
+.wg-nav-btn{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+ min-height:46px!important;min-width:112px!important;padding:10px 17px!important;border:1px solid rgba(105,75,42,.28)!important;
+ border-radius:999px!important;font:700 15px/1.1 system-ui,sans-serif!important;text-decoration:none!important;cursor:pointer!important;
+ white-space:nowrap!important;position:static!important;transform:none!important;margin:0!important;box-shadow:none!important
+}
+.wg-back,.wg-rest{background:#fffaf0!important;color:#5b3926!important}.wg-today{background:#7b2639!important;color:#fffaf0!important}
+.wg-nav-btn:focus-visible{outline:3px solid rgba(201,154,85,.55)!important;outline-offset:2px!important}
+/* Obsolete floating start/home controls must not sit under the unified navigation. */
+a.start-btn,a[href$="tablet.html"].start-btn,a[href$="index.html"].start-btn,.floating-start,.home-fab,.wb-home-button{display:none!important}
+@media(max-width:520px){
+ html.wg-has-global-nav body{padding-bottom:86px!important}
+ .wegbegleiter-global-nav{gap:7px!important;padding:6px!important}
+ .wg-nav-btn{min-width:0!important;padding:9px 13px!important;font-size:14px!important}
+}
+@media print{.wegbegleiter-global-nav{display:none!important}html.wg-has-global-nav body{padding-bottom:0!important}}
+
+/* Wegbegleiter Version 29 – Arbeitsversion Build 003: einheitliche Markenüberschrift */
+.wg-brand-heading{display:block!important;width:100%!important;margin:0 auto!important;text-align:center!important;letter-spacing:.01em!important}
+.wg-centered-header{position:relative!important;display:grid!important;grid-template-columns:minmax(44px,1fr) auto minmax(44px,1fr)!important;align-items:center!important}
+.wg-centered-header>.brand{grid-column:2!important;justify-self:center!important;display:block!important;text-align:center!important;margin:0!important}
+.wg-centered-header>.brand>div{display:block!important;text-align:center!important}
+.wg-centered-header>.icons{grid-column:3!important;justify-self:end!important}
+.wg-centered-header .seal{display:none!important}
+@media(max-width:520px){.wg-centered-header{grid-template-columns:36px minmax(0,1fr) 36px!important}.wg-centered-header>.brand{max-width:100%!important}.wg-centered-header>.icons{max-width:36px!important}}
+
+
+/* Wegbegleiter Version 29 – Arbeitsversion Build 004: überlagerungsfreie Navigation */
+html.wg-has-global-nav body{padding-bottom:110px!important}
+.wegbegleiter-global-nav{isolation:isolate!important}
+.wegbegleiter-global-nav~*{z-index:auto}
+.wg-brand-heading{font-style:normal!important;text-decoration:none!important}
+/* Alte, häufig überlagernde Ecknavigation wird zentral ersetzt. */
+body>.start-btn,body>.home-btn,body>.back-btn,body>.floating-button,
+body>a[style*="position: fixed"],body>button[style*="position: fixed"]{max-width:calc(100vw - 24px)}
+@media(max-width:520px){
+ html.wg-has-global-nav body{padding-bottom:98px!important}
+ .wegbegleiter-global-nav{width:calc(100vw - 20px)!important;max-width:520px!important}
+ .wg-nav-btn{flex:1 1 0!important;min-width:0!important}
+}
+
+
+/* Wegbegleiter Version 29 – Arbeitsversion Build 005 */
+/* Bereichs-Startseiten dürfen nicht als alte Hauptseite behandelt werden. */
+.kart-current-link{left:16px!important;top:14px!important;max-width:calc(100vw - 190px)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+/* Doppelte Schriftleisten verhindern. */
+body:has(#wbReaderSize) #ab-font-tools{display:none!important}
+/* Inhalte in eigenen Scrollflächen dürfen nicht hinter der globalen Navigation enden. */
+main,article,.content,.page,.scroll,.scroll-area,.prayer-scroll,.content-scroll{scroll-padding-bottom:120px!important}
+@media(max-width:700px){
+ .kart-current-link{max-width:calc(100vw - 150px)!important;font-size:14px!important}
+ #wbReaderSize{right:8px!important;top:8px!important;transform:none!important}
+}
+
+/* Version 1.5: ruhige, konsequent zentrierte Bereichsüberschriften */
+h1,h2,h3,.section-title,.section-heading,.card-title,.tile h3,.tile h4,header h1,header h2 {
+  text-align:center !important;
+}
+header>p, .section-subtitle, .eyebrow { text-align:center !important; }
+.card>h2,.card>h3,section>h2,section>h3 { width:100%; }

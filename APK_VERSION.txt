@@ -1,0 +1,11 @@
+Energiezähler
+APK 1.0 – MASTER FINAL (Build Ready)
+Release-Prüfung am 24.07.2026
+
+Enthalten:
+- finales Energiezähler-Logo als PWA- und Android-Launcher-Icon
+- automatische Erzeugung aller Android-Launcher- und adaptiven Icons im GitHub-Build
+- Android-Version versionCode 100 / versionName 1.0
+- stabiler GitHub-Build mit Node.js 22 und Java 21
+- bestehende Datenstruktur und lokale Speicher-Schlüssel unverändert
+- App-ID de.waltercremer.energiezaehler

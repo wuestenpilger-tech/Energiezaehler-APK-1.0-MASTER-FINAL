@@ -1,0 +1,67 @@
+name: Energiezähler APK 1.0 MASTER FINAL bauen
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository laden
+        uses: actions/checkout@v4
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Java 21 einrichten
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Abhängigkeiten installieren
+        run: npm install --no-audit --no-fund
+
+      - name: Android-Projekt erzeugen
+        run: npx cap add android
+
+      - name: Android-Version 1.0 setzen
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          candidates = [Path('android/app/build.gradle'), Path('android/app/build.gradle.kts')]
+          target = next((p for p in candidates if p.exists()), None)
+          if target is None:
+              raise SystemExit('Android-Builddatei nicht gefunden')
+          text = target.read_text()
+          import re
+          text, n1 = re.subn(r'versionCode\s+\d+', 'versionCode 100', text, count=1)
+          text, n2 = re.subn(r'versionName\s+["\'][^"\']+["\']', 'versionName "1.0"', text, count=1)
+          if not (n1 and n2):
+              raise SystemExit('versionCode/versionName konnten nicht gesetzt werden')
+          target.write_text(text)
+          PY
+
+      - name: Energiezähler-App-Icon erzeugen
+        run: npx @capacitor/assets generate --android --iconBackgroundColor '#173c11' --iconBackgroundColorDark '#0d230a'
+
+      - name: Web-Dateien synchronisieren
+        run: npx cap sync android
+
+      - name: Debug-APK bauen
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+      - name: APK eindeutig benennen
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Energiezaehler_APK_1_0_MASTER_FINAL.apk
+
+      - name: APK bereitstellen
+        uses: actions/upload-artifact@v4
+        with:
+          name: Energiezaehler_APK_1_0_MASTER_FINAL
+          path: Energiezaehler_APK_1_0_MASTER_FINAL.apk
+          if-no-files-found: error
